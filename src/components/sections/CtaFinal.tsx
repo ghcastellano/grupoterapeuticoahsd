@@ -19,7 +19,7 @@ export function CtaFinal() {
               Você não precisa continuar entendendo tudo sozinho.
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-cream/75 sm:text-lg">
-              Entre no grupo do WhatsApp, tire suas dúvidas com a Letícia e participe do próximo encontro, na{" "}
+              Entre no grupo de interessados no WhatsApp, tire suas dúvidas com a Letícia e participe do próximo encontro, na{" "}
               {schedule.day.toLowerCase().replace("s-feiras", "-feira")} às {schedule.start}.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

@@ -25,7 +25,7 @@ export function Footer() {
           </li>
           <li>
             <a href={site.whatsappGroup} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-cream">
-              Grupo do WhatsApp
+              Grupo de interessados no WhatsApp
             </a>
           </li>
         </ul>

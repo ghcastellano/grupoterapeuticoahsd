@@ -5,8 +5,8 @@ export const site = {
     "Grupo terapêutico on-line de fortalecimento emocional para adultos superdotados, conduzido pela neuropsicóloga Letícia Modafari. Segundas, das 19h20 às 20h40. Vagas abertas.",
   url: "https://grupoterapeuticoahsd.vercel.app",
   whatsappGroup: "https://chat.whatsapp.com/CKtbebzMOss8TiWrfPxgRH?mode=ac_t",
-  whatsappNumber: "5518988264576",
-  whatsappDisplay: "(18) 98826-4576",
+  whatsappNumber: "5518936289248",
+  whatsappDisplay: "(18) 93628-9248",
   instagram: "https://www.instagram.com/leticianeuropsicologasd",
   instagramHandle: "@leticianeuropsicologasd",
   website: "https://leticianeuropsi.com.br/",
@@ -112,8 +112,8 @@ export const foundations = [
 
 export const steps = [
   {
-    title: "Entre no grupo do WhatsApp",
-    text: "É por lá que a Letícia organiza os encontros e responde quem quer participar.",
+    title: "Entre no grupo de interessados no WhatsApp",
+    text: "É um grupo aberto sobre superdotação. Por lá a Letícia apresenta o grupo terapêutico e responde quem quer participar.",
   },
   {
     title: "Converse com a Letícia",
@@ -126,6 +126,10 @@ export const steps = [
 ];
 
 export const faq = [
+  {
+    q: "O link do WhatsApp já é o grupo terapêutico?",
+    a: "Não. O link leva a um grupo aberto de interessados em superdotação, onde a Letícia conversa com quem chega e explica como entrar. O grupo terapêutico é fechado e reservado aos participantes, para preservar o sigilo.",
+  },
   {
     q: "O grupo é só para quem já tem laudo de superdotação?",
     a: "O grupo é voltado a adultos com altas habilidades/superdotação. Se você suspeita que é superdotado mas ainda não passou por avaliação, converse com a Letícia. Ela também realiza avaliação neuropsicológica e vai orientar o melhor caminho para o seu caso.",

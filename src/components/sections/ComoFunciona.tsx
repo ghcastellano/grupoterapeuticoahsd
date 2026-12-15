@@ -66,7 +66,7 @@ export function ComoFunciona() {
               </ol>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <WhatsAppButton place="como-funciona" size="md">
-                  Entrar no grupo do WhatsApp
+                  Entrar no grupo de interessados
                 </WhatsAppButton>
                 <WhatsAppButton place="como-funciona-direto" target="direct" variant="ghost" size="md">
                   Falar com a Letícia
