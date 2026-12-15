@@ -1,0 +1,95 @@
+// Gerador da imagem de compartilhamento (src/app/opengraph-image.jpg).
+// Fica fora de src/app porque o PNG gerado passava de 300 KB e o WhatsApp não mostrava a prévia.
+// Para refazer: copie para src/app/opengraph-image.tsx, rode next build/start, baixe /opengraph-image,
+// converta para JPEG (sharp, qualidade 84) e volte este arquivo para cá.
+
+import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { schedule } from "@/lib/site";
+
+export const alt = "Grupo Terapêutico para Adultos com Altas Habilidades/Superdotação, com Letícia Modafari";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+
+const playfair = await readFile(join(process.cwd(), "assets/playfair-600.ttf"));
+const foto = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "assets/leticia-og.jpg"))).toString("base64")}`;
+
+const chip = {
+  padding: "10px 18px",
+  borderRadius: 999,
+  border: "1.5px solid rgba(250,249,246,0.35)",
+} as const;
+
+export default async function OpenGraphImage() {
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          background: "linear-gradient(135deg, #0b1830 0%, #1e3a5f 65%, #2f5a63 100%)",
+          color: "#faf9f6",
+          fontFamily: "Playfair Display, Georgia, serif",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            width: 760,
+            padding: "64px 40px 64px 68px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 21, letterSpacing: 5, textTransform: "uppercase", color: "#a8c5b8", fontFamily: "sans-serif" }}>
+            <div style={{ width: 12, height: 12, borderRadius: 99, background: "#7fa88c" }} />
+            Grupo terapêutico on-line
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            <div style={{ fontSize: 68, lineHeight: 1.05, fontWeight: 600 }}>Para mentes que nunca desligam.</div>
+            <div style={{ fontSize: 26, lineHeight: 1.4, color: "#d9e2ea", fontFamily: "sans-serif" }}>
+              Fortalecimento emocional para adultos com altas habilidades/superdotação, com a neuropsicóloga Letícia Modafari.
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: 12, fontSize: 20, fontFamily: "sans-serif" }}>
+            <span style={chip}>
+              {schedule.day}, {schedule.start} às {schedule.end}
+            </span>
+            <span style={chip}>{schedule.perMonth} encontros por mês</span>
+          </div>
+        </div>
+        <div style={{ display: "flex", position: "relative", width: 440, height: 630 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={foto} alt="" width={440} height={630} style={{ width: 440, height: 630, objectFit: "cover", objectPosition: "center top" }} />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              background: "linear-gradient(90deg, #17304f 0%, rgba(23,48,79,0) 28%)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: 40,
+              bottom: 36,
+              display: "flex",
+              flexDirection: "column",
+              gap: 6,
+              padding: "14px 20px",
+              borderRadius: 16,
+              background: "rgba(11,24,48,0.72)",
+            }}
+          >
+            <div style={{ fontSize: 26, fontWeight: 600 }}>Letícia Modafari</div>
+            <div style={{ fontSize: 15, letterSpacing: 2, color: "#a8c5b8", fontFamily: "sans-serif" }}>CRP 06/221638</div>
+          </div>
+        </div>
+      </div>
+    ),
+    { ...size, fonts: [{ name: "Playfair Display", data: playfair, weight: 600, style: "normal" }] }
+  );
+}

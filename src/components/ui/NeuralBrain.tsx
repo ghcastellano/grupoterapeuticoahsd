@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { brainPoints } from "@/lib/brain-data";
+import { createScrollPacer } from "@/lib/scrollPacing";
 
 /**
  * O cérebro da marca da Letícia como uma rede de neurônios em 3D.
@@ -219,9 +220,14 @@ export function NeuralBrain({ className = "" }: { className?: string }) {
       }
     };
 
+    const pace = createScrollPacer();
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      if (pace(now)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
       time += dt;

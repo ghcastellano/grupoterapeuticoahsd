@@ -176,6 +176,8 @@ const TrueFocus: FC<TrueFocusProps> = ({
             className="relative text-[3rem] font-black cursor-pointer outline-none select-none"
             style={{
               filter: `blur(${isActive ? 0 : blurAmount}px)`,
+              // Camada própria: o desfoque animado é aplicado na composição, sem redesenhar o texto.
+              willChange: "filter, opacity, transform",
               opacity: isActive ? 1 : unfocusedOpacity,
               transform: focusScale !== 1 ? `scale(${isActive ? focusScale : 1})` : undefined,
               transition: `filter ${duration}s ease, opacity ${duration}s ease, transform ${duration}s ${spring ? SPRING_CSS : SMOOTH_CSS}`

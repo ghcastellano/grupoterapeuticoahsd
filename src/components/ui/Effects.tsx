@@ -15,7 +15,7 @@ export function Effects({ children }: { children: ReactNode }) {
       {ready && webgl ? (
         <TargetCursor
           targetSelector="a, button"
-          cursorColor="#a8c5b8"
+          cursorColor="#7fa88c"
           cursorColorOnTarget="#7fa88c"
           spinDuration={6}
           size={30}
@@ -23,7 +23,7 @@ export function Effects({ children }: { children: ReactNode }) {
           thickness={1.5}
           dotSize={4}
           hideDefaultCursor={false}
-          blendMode="difference"
+          blendMode="normal"
         />
       ) : null}
       {children}

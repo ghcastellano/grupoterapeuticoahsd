@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { createScrollPacer } from "@/lib/scrollPacing";
 
 const VERTEX = `#version 300 es
 precision highp float;
@@ -531,9 +532,14 @@ const DotGrid = ({
       return true;
     };
 
+    const pace = createScrollPacer();
     const frame = (now: number) => {
       raf = 0;
       if (settingsRef.current.paused || !visible) return;
+      if (pace(now)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (introStart !== null && introStart < 0) introStart = now;
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;

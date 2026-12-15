@@ -148,7 +148,7 @@ const AnimatedContent = ({
 
       const settle = () => {
         if (scrub) return;
-        gsap.set(targets, { clearProps: mask ? 'filter,transform,maskImage,webkitMaskImage' : 'filter,transform' });
+        gsap.set(targets, { clearProps: mask ? 'filter,transform,willChange,maskImage,webkitMaskImage' : 'filter,transform,willChange' });
       };
 
       const disappear = () => {
@@ -167,6 +167,10 @@ const AnimatedContent = ({
         gsap.to(targets, out);
       };
 
+      // Camada própria só enquanto anima: o movimento fica na composição e o bloco não é
+      // redesenhado a cada quadro (era o que travava a rolagem). settle() limpa depois.
+      const promote = () => gsap.set(targets, { willChange: 'transform, opacity' });
+
       const tl = gsap.timeline({
         paused: true,
         onStart: () => callbacksRef.current.onStart?.(),
@@ -179,6 +183,7 @@ const AnimatedContent = ({
       tl.fromTo(targets, from, to, scrub ? 0 : Math.max(delay, 0));
 
       if (trigger === 'mount') {
+        promote();
         tl.play();
         return;
       }
@@ -202,7 +207,10 @@ const AnimatedContent = ({
         scroller,
         start,
         once,
-        onEnter: () => tl.play(),
+        onEnter: () => {
+          promote();
+          tl.play();
+        },
         onLeaveBack: once
           ? undefined
           : () => {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { createScrollPacer } from "@/lib/scrollPacing";
 
 type Easing = 'smooth' | 'linear' | 'snappy';
 type Trigger = 'loop' | 'hover' | 'view';
@@ -240,9 +241,14 @@ const ShinyText = ({
       raf = requestAnimationFrame(tick);
     };
 
+    const pace = createScrollPacer();
     const tick = (now: number) => {
       raf = 0;
       if (!alive) return;
+      if (pace(now)) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       const s = settingsRef.current!;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;

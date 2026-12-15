@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { createScrollPacer } from "@/lib/scrollPacing";
 
 export type StarBorderTheme = 'dark' | 'light';
 
@@ -471,8 +472,13 @@ const StarBorder = <T extends React.ElementType = 'button'>({
       });
     };
 
+    const scrollPace = createScrollPacer();
     const frame = (now: number) => {
       raf = 0;
+      if (scrollPace(now)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (resizePending) {
         resizePending = false;
         applyMeasure();

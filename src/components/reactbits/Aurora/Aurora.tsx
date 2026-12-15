@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { createScrollPacer } from "@/lib/scrollPacing";
 
 export interface AuroraProps {
   colorStops?: string[];
@@ -390,9 +391,14 @@ const Aurora = ({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    const pace = createScrollPacer();
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      if (pace(now)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
       last = now;

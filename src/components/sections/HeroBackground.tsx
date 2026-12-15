@@ -31,7 +31,8 @@ export function HeroAurora({ direction = "top" }: { direction?: "top" | "bottom"
           glow={0.5}
           height={0.5}
           opacity={0.85}
-          dpr={dpr}
+          // Aurora é um degradê suave: meia resolução é visualmente igual e custa 1/4 dos pixels.
+          dpr={Math.min(dpr, 1) * 0.5}
           paused={reduced}
           mouseInteraction
           className="absolute inset-0"

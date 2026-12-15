@@ -255,6 +255,8 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
         });
       } else {
         if (baseRotation) {
+          // Giro acompanha a rolagem: em camada própria para não redesenhar o texto a cada quadro.
+          el.style.willChange = 'transform';
           gsap.fromTo(
             el,
             { transformOrigin: '0% 50%', rotate: baseRotation },

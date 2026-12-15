@@ -181,11 +181,11 @@ const CARD_CLASS =
   'magic-bento__card relative box-border isolate flex h-full w-full select-none flex-col overflow-hidden rounded-[var(--mb-radius)] text-[color:var(--mb-ink)] no-underline outline-none [background:var(--mb-surface)] [box-shadow:var(--mb-shadow)] [transform:perspective(900px)_translate3d(var(--mb-tx,0px),var(--mb-ty,0px),0)_rotateX(var(--mb-rx,0deg))_rotateY(var(--mb-ry,0deg))_scale(var(--mb-press,1))] data-[clickable]:cursor-pointer focus-visible:[box-shadow:var(--mb-shadow),0_0_0_2px_var(--mb-focus)]';
 const IMAGE_CLASS = 'pointer-events-none absolute inset-0 z-0 h-full w-full object-cover';
 const SCRIM_CLASS = 'pointer-events-none absolute inset-0 z-0';
-const LIGHT_CLASS = 'pointer-events-none absolute inset-0 z-[1] rounded-[inherit]';
+const LIGHT_CLASS = 'magic-bento__light pointer-events-none absolute inset-0 z-[1] rounded-[inherit]';
 const STARS_CLASS = 'pointer-events-none absolute inset-0 z-[1] block h-full w-full';
 const RIM_CLASS =
   'pointer-events-none absolute inset-0 z-[3] rounded-[inherit] [box-shadow:inset_0_0_0_1px_var(--mb-edge),inset_0_1px_0_var(--mb-highlight)]';
-const BORDER_CLASS = 'pointer-events-none absolute inset-0 z-[4] box-border rounded-[inherit] p-px';
+const BORDER_CLASS = 'magic-bento__glow pointer-events-none absolute inset-0 z-[4] box-border rounded-[inherit] p-px';
 const CONTENT_CLASS = 'relative z-[2] box-border flex min-h-0 flex-1 flex-col gap-3 p-[var(--mb-pad)]';
 const HEADER_CLASS =
   'flex min-w-0 items-center gap-2 text-[12px] leading-4 font-medium text-[color:var(--mb-muted)] [[data-image]_&]:text-[rgba(244,244,245,0.72)]';
@@ -308,6 +308,7 @@ const BORDER_STYLE: CSSProperties = {
 };
 
 const STYLE = `
+.magic-bento__card:not([data-lit]) :is(.magic-bento__light,.magic-bento__glow){display:none}
 .magic-bento{--mb-spring:cubic-bezier(0.34, 1.4, 0.64, 1)}
 @supports (transition-timing-function: linear(0,1)){.magic-bento{--mb-spring: linear( 0,0.0603,0.2033,0.3821,0.5633,0.7258,0.8584,0.9574,1.0242,1.0634,1.0809,1.0828,1.0747,1.0613,1.046,1.0313,1.0186,1.0085,1.0012,0.9965,0.994,0.9931,0.9933,0.9941,0.9953,0.9966,0.9978,0.9988,1 )}}
 .magic-bento[data-intro] .magic-bento__cell{opacity: 0;transform: translate3d(0,16px,0) scale(0.97)}
@@ -1077,6 +1078,14 @@ const MagicBento = ({
         write(card, state, '--mb-wy', `${(wave.y - rect.top).toFixed(1)}px`);
         write(card, state, '--mb-wr', `${waveRadius.toFixed(1)}px`);
         write(card, state, '--mb-wa', waveAlpha.toFixed(3));
+        // Brilho apagado: tira as camadas de gradiente do desenho. Mesmo transparentes elas eram
+        // rasterizadas a cada quadro e respondiam pela maior parte do custo desta seção.
+        const lit = (s.enableBorderGlow ? light.near : 0) > 0.003 || state.hot > 0.003 || waveAlpha > 0.003 ? '1' : '';
+        if (state.written['lit'] !== lit) {
+          state.written['lit'] = lit;
+          if (lit) card.dataset.lit = '';
+          else delete card.dataset.lit;
+        }
 
         if (s.enableStars && starRefs.current[index]) {
           const starTarget = inside && motion ? 1 : 0;
@@ -1167,9 +1176,14 @@ const MagicBento = ({
       card.click();
     };
 
+    // Durante a rolagem não recalcula brilho e reflexo de todos os cartões a cada evento:
+    // isso forçava estilo e pintura de 10 cartões por quadro e travava o scroll.
+    // Marca para medir de novo e atualiza uma vez quando a rolagem para.
+    let scrollTimer = 0;
     const onScroll = () => {
       dirty = true;
-      wake();
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(wake, 140);
     };
 
     const resizeObserver = new ResizeObserver(() => {
@@ -1273,6 +1287,7 @@ const MagicBento = ({
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', release);
       window.removeEventListener('pointercancel', release);
+      window.clearTimeout(scrollTimer);
       window.removeEventListener('scroll', onScroll, { capture: true });
       window.removeEventListener('resize', onScroll);
       document.removeEventListener('pointerout', onPointerOut);
