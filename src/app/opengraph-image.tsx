@@ -1,11 +1,15 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { schedule } from "@/lib/site";
 
 export const alt = "Grupo Terapêutico para Adultos com Altas Habilidades/Superdotação, com Letícia Modafari";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+const playfair = await readFile(join(process.cwd(), "assets/playfair-600.ttf"));
+
+export default async function OpenGraphImage() {
   return new ImageResponse(
     (
       <div
@@ -18,7 +22,7 @@ export default function OpenGraphImage() {
           padding: 72,
           background: "linear-gradient(135deg, #0b1830 0%, #1e3a5f 60%, #2f5a63 100%)",
           color: "#faf9f6",
-          fontFamily: "Georgia, serif",
+          fontFamily: "Playfair Display, Georgia, serif",
         }}
       >
         <div
@@ -57,6 +61,6 @@ export default function OpenGraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Playfair Display", data: playfair, weight: 600, style: "normal" }] }
   );
 }
