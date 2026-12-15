@@ -27,21 +27,22 @@ const credentials = [
 
 export function Sobre() {
   return (
-    <section id="sobre" className="relative overflow-hidden bg-cream-deep py-20 sm:py-28">
+    <section id="sobre" className="relative overflow-clip bg-cream-deep py-20 sm:py-28">
       <div className="container-page">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <Reveal>
-            <div className="group relative mx-auto w-full max-w-[380px]">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16 xl:gap-20">
+          <Reveal className="lg:sticky lg:top-28">
+            <div className="group relative mx-auto w-full max-w-[400px] md:max-w-[440px]">
               <div
                 aria-hidden="true"
                 className="absolute -inset-x-3 -bottom-3 top-3 -z-10 rounded-[32px] border border-sage/50 bg-sage-pale transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1"
               />
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-navy shadow-[0_30px_60px_-30px_rgba(11,24,48,0.45)]">
+              <div className="relative aspect-[5/6] w-full overflow-hidden rounded-[28px] bg-navy shadow-[0_30px_60px_-30px_rgba(11,24,48,0.45)]">
                 <Image
                   src={foto}
                   alt="Letícia Modafari, psicóloga e neuropsicóloga"
                   placeholder="blur"
-                  sizes="(max-width: 1024px) 80vw, 380px"
+                  sizes="(max-width: 480px) 92vw, 440px"
+                  quality={90}
                   className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                   priority={false}
                 />
