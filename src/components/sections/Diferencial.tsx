@@ -7,7 +7,7 @@ export function Diferencial() {
   return (
     <section className="grain relative isolate overflow-hidden bg-navy-deep py-24 text-cream sm:py-32">
       <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(127,168,140,0.28),transparent)] blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(127,168,140,0.22),transparent)]"
         aria-hidden="true"
       />
       <div className="container-page relative">
@@ -16,9 +16,9 @@ export function Diferencial() {
         </Reveal>
 
         <ScrollReveal
+          enableBlur={false}
           baseOpacity={0.12}
           baseRotation={1.5}
-          blurStrength={5}
           splitBy="words"
           effect="fade"
           containerClassName="mx-auto max-w-4xl"

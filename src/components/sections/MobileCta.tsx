@@ -18,9 +18,9 @@ export function MobileCta() {
       className={`wa-bar-safe fixed inset-x-0 bottom-0 z-40 px-4 pt-3 transition-[transform,opacity] duration-500 ease-out-expo md:hidden ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
       }`}
-      aria-hidden={!visible}
+      inert={!visible}
     >
-      <div className="rounded-full border border-white/10 bg-navy-deep/85 p-1.5 shadow-[0_-10px_40px_-10px_rgba(11,24,48,0.6)] backdrop-blur-xl">
+      <div className="rounded-full border border-white/10 bg-navy-deep/95 p-1.5 shadow-[0_-10px_40px_-10px_rgba(11,24,48,0.6)]">
         <WhatsAppButton place="mobile-bar" size="md" className="w-full">
           Quero participar do grupo
         </WhatsAppButton>

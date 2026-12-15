@@ -8,7 +8,7 @@ export function Investimento() {
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] border border-sage/30 bg-sage-pale px-6 py-10 sm:px-12 sm:py-14 lg:px-16">
             <div
-              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sage/30 blur-3xl"
+              className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(127,168,140,0.35),transparent)]"
               aria-hidden="true"
             />
             <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">

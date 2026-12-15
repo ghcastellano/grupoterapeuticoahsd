@@ -27,16 +27,16 @@ export function Nav() {
       <div className="container-page">
         <nav
           aria-label="Navegação principal"
-          className={`flex h-16 items-center justify-between rounded-full border border-navy/5 bg-cream/95 px-3 shadow-[0_10px_40px_-18px_rgba(11,24,48,0.5)] backdrop-blur-[4px] transition-shadow duration-500 sm:h-[4.5rem] sm:px-4 ${
+          className={`flex h-16 items-center justify-between rounded-full border border-navy/5 bg-cream/95 px-3 shadow-[0_10px_40px_-18px_rgba(11,24,48,0.5)] transition-shadow duration-500 sm:h-[4.5rem] sm:px-4 ${
             scrolled ? "shadow-[0_18px_50px_-18px_rgba(11,24,48,0.6)]" : ""
           }`}
         >
           <a
             href="#inicio"
             className="flex items-center transition-opacity duration-300 hover:opacity-80"
-            aria-label="Letícia Modafari, psicóloga e neuropsicóloga. Voltar ao início"
           >
             <BrandLockup />
+            <span className="sr-only sm:hidden">Letícia Modafari</span>
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">

@@ -105,8 +105,11 @@
   }
 }
 
-.animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
+/* Flutuação só no desktop: no celular custa repintura. */
+@media (min-width: 1024px) and (hover: hover) {
+  .float-desktop {
+    animation: float-slow 7s ease-in-out infinite;
+  }
 }
 
 .pulse-ring::before {
@@ -119,7 +122,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-slow,
+  .float-desktop,
   .pulse-ring::before {
     animation: none;
   }
@@ -127,4 +130,173 @@
 
 .wa-bar-safe {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Fundos em CSS para celular e tablet (o WebGL fica só no desktop). */
+.aurora-css {
+  overflow: hidden;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: opacity;
+}
+
+.aurora-blob-a {
+  left: -10%;
+  top: -30%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(127, 168, 140, 0.6), rgba(127, 168, 140, 0) 62%);
+  animation: aurora-drift-a 16s ease-in-out infinite alternate;
+}
+
+.aurora-blob-b {
+  right: -15%;
+  top: -20%;
+  width: 65%;
+  height: 65%;
+  background: radial-gradient(circle, rgba(60, 100, 140, 0.85), rgba(45, 74, 111, 0) 62%);
+  animation: aurora-drift-b 20s ease-in-out infinite alternate;
+}
+
+.aurora-blob-c {
+  left: 25%;
+  top: -10%;
+  width: 55%;
+  height: 55%;
+  background: radial-gradient(circle, rgba(168, 197, 184, 0.45), rgba(168, 197, 184, 0) 62%);
+  animation: aurora-drift-c 24s ease-in-out infinite alternate;
+}
+
+.aurora-blob-flip {
+  top: auto;
+  bottom: -30%;
+}
+
+/* Só opacidade: anima no compositor sem repintar as manchas. */
+@keyframes aurora-drift-a {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aurora-drift-b {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes aurora-drift-c {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.orb-css {
+  border-radius: 9999px;
+}
+
+.orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(200, 222, 212, 0.75);
+  box-shadow:
+    0 0 18px rgba(168, 197, 184, 0.55),
+    0 0 60px rgba(127, 168, 140, 0.35),
+    inset 0 0 28px rgba(168, 197, 184, 0.35),
+    inset 0 0 90px rgba(127, 168, 140, 0.15);
+  animation: orb-breathe 6s ease-in-out infinite;
+}
+
+.orb-spark {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 1) 50deg, rgba(168, 197, 184, 0) 140deg, rgba(255, 255, 255, 0) 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 0, transparent calc(50% - 7px), #000 calc(50% - 4px), #000 calc(50% - 1px), transparent calc(50% + 3px));
+  mask: radial-gradient(circle, transparent 0, transparent calc(50% - 7px), #000 calc(50% - 4px), #000 calc(50% - 1px), transparent calc(50% + 3px));
+  animation: orb-spin 9s linear infinite;
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.025);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .orb-ring,
+  .orb-spark {
+    animation: none;
+  }
+}
+
+/* Faixa de palavras */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  animation: marquee 46s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Entrada do subtítulo do topo */
+.hero-sub {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  animation: hero-sub 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+
+@keyframes hero-sub {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sub {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }

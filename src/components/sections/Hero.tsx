@@ -2,7 +2,6 @@
 
 import { ArrowDown, CalendarDays, Clock3, MonitorSmartphone, Sparkles } from "lucide-react";
 import SplitText from "@/components/reactbits/SplitText/SplitText";
-import BlurText from "@/components/reactbits/BlurText/BlurText";
 import ShinyText from "@/components/reactbits/ShinyText/ShinyText";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { HeroAurora, HeroOrb } from "./HeroBackground";
@@ -49,13 +48,10 @@ export function Hero() {
               className="font-display text-balance text-[clamp(2.6rem,7.2vw,5.4rem)] leading-[1.02] font-medium tracking-[-0.01em] text-cream"
             />
 
-            <BlurText
-              text="Um grupo terapêutico de fortalecimento emocional para adultos com altas habilidades/superdotação. Um lugar para entender como a sua mente funciona e aprender o que fazer com isso."
-              animateBy="words"
-              delay={28}
-              trigger="load"
-              className="mt-6 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-cream/78 sm:text-lg"
-            />
+            <p className="hero-sub mt-6 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-cream/78 sm:text-lg">
+              Um grupo terapêutico de fortalecimento emocional para adultos com altas habilidades/superdotação. Um lugar
+              para entender como a sua mente funciona e aprender o que fazer com isso.
+            </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <WhatsAppButton place="hero" magnet>
@@ -85,7 +81,7 @@ export function Hero() {
           </div>
 
           <div className="order-1 lg:order-2">
-            <div className="animate-float-slow mx-auto -my-6 w-[min(50vw,200px)] sm:my-0 sm:w-[min(44vw,300px)] lg:w-full lg:max-w-[540px]">
+            <div className="float-desktop mx-auto -my-6 w-[min(50vw,200px)] sm:my-0 sm:w-[min(44vw,300px)] lg:w-full lg:max-w-[540px]">
               <HeroOrb />
             </div>
           </div>

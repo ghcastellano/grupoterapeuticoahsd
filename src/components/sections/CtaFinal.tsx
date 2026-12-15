@@ -1,35 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCanAnimate } from "@/lib/useCanAnimate";
+import { HeroAurora } from "./HeroBackground";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { schedule, site } from "@/lib/site";
 
-const Aurora = dynamic(() => import("@/components/reactbits/Aurora/Aurora"), { ssr: false });
-
 export function CtaFinal() {
-  const { ready, reduced, dpr } = useCanAnimate(300);
-
   return (
     <section className="grain relative isolate overflow-hidden bg-navy-deep py-24 text-cream sm:py-32">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]" aria-hidden="true">
-        {ready ? (
-          <Aurora
-            colorStops={["#2d4a6f", "#7fa88c", "#d9a3a3"]}
-            direction="bottom"
-            amplitude={0.8}
-            blend={0.6}
-            speed={0.45}
-            glow={0.5}
-            opacity={0.7}
-            dpr={dpr}
-            paused={reduced}
-            mouseInteraction={!reduced}
-            className="absolute inset-0"
-          />
-        ) : null}
-      </div>
+      <HeroAurora direction="bottom" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#0b1830_0%,rgba(11,24,48,0.2)_55%,rgba(11,24,48,0.75)_100%)]" />
 
       <div className="container-page relative">

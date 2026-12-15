@@ -45,7 +45,8 @@ export function Sobre() {
                 glare={0.35}
                 shadow={0.6}
                 radius={28}
-                floating
+                gyroscope={false}
+                floating={false}
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-navy">
                   <Image
