@@ -1,12 +1,19 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import CountUp from "@/components/reactbits/CountUp/CountUp";
+import Stepper, { Step } from "@/components/reactbits/Stepper/Stepper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { foundations, schedule, steps } from "@/lib/site";
+import { WhatsAppButton, WhatsAppIcon } from "@/components/ui/WhatsAppButton";
+import { foundations, schedule, site, steps } from "@/lib/site";
 
 export function ComoFunciona() {
+  const openGroup = () => {
+    track("whatsapp_click", { target: "group", place: "stepper" });
+    window.open(site.whatsappGroup, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <section id="como-funciona" className="relative bg-cream py-20 sm:py-28">
       <div className="container-page">
@@ -49,28 +56,52 @@ export function ComoFunciona() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="rounded-[2rem] bg-navy p-7 text-cream shadow-[0_40px_80px_-40px_rgba(30,58,95,0.6)] sm:p-9">
+            <div className="stepper-card rounded-[2rem] bg-navy p-6 text-cream shadow-[0_40px_80px_-40px_rgba(30,58,95,0.6)] sm:p-8">
               <h3 className="font-display text-[1.6rem] leading-tight font-medium sm:text-[1.9rem]">Próximos passos</h3>
-              <ol className="mt-7 space-y-6">
-                {steps.map((s, i) => (
-                  <li key={s.title} className="flex gap-4">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-sage/50 text-[0.85rem] font-bold text-sage-light">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-semibold">{s.title}</p>
-                      <p className="mt-1 text-[0.93rem] leading-relaxed text-cream/70">{s.text}</p>
+              <p className="mt-2 text-[0.93rem] text-cream/60">Três passos. Avance para ver cada um.</p>
+              <div className="mt-6">
+                <Stepper
+                  theme="dark"
+                  accentColor="#7fa88c"
+                  frame={false}
+                  indicator="numbers"
+                  transition="slide"
+                  backButtonText="Voltar"
+                  nextButtonText="Próximo"
+                  completeButtonText="Entrar no grupo de interessados"
+                  onFinalStepCompleted={openGroup}
+                  completedContent={
+                    <div className="py-2">
+                      <p className="font-semibold">O link abriu em outra aba.</p>
+                      <p className="mt-1 text-[0.93rem] leading-relaxed text-cream/70">
+                        Se não abriu, toque no botão abaixo ou fale direto com a Letícia.
+                      </p>
+                      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                        <WhatsAppButton place="stepper-fim" size="md">
+                          Abrir o grupo de interessados
+                        </WhatsAppButton>
+                        <WhatsAppButton place="stepper-fim-direto" target="direct" variant="ghost" size="md">
+                          Falar com a Letícia
+                        </WhatsAppButton>
+                      </div>
                     </div>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <WhatsAppButton place="como-funciona" size="md">
-                  Entrar no grupo de interessados
-                </WhatsAppButton>
-                <WhatsAppButton place="como-funciona-direto" target="direct" variant="ghost" size="md">
-                  Falar com a Letícia
-                </WhatsAppButton>
+                  }
+                >
+                  {steps.map((s, i) => (
+                    <Step key={s.title}>
+                      <div className="py-2">
+                        <p className="eyebrow text-sage-light">Passo {i + 1} de {steps.length}</p>
+                        <p className="font-display mt-3 text-[1.3rem] leading-snug font-medium sm:text-[1.5rem]">{s.title}</p>
+                        <p className="mt-3 text-pretty text-[0.95rem] leading-relaxed text-cream/70">{s.text}</p>
+                        {i === steps.length - 1 ? (
+                          <p className="mt-4 inline-flex items-center gap-2 text-[0.85rem] text-sage-light">
+                            <WhatsAppIcon className="h-4 w-4" /> O último botão abre o grupo no WhatsApp.
+                          </p>
+                        ) : null}
+                      </div>
+                    </Step>
+                  ))}
+                </Stepper>
               </div>
             </div>
           </Reveal>

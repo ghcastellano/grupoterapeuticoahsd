@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
-import TiltedCard from "@/components/reactbits/TiltedCard/TiltedCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/lib/site";
@@ -32,37 +31,25 @@ export function Sobre() {
       <div className="container-page">
         <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <Reveal>
-            <div className="mx-auto w-full max-w-[380px]">
-              <TiltedCard
-                containerHeight="auto"
-                containerWidth="100%"
-                imageHeight="auto"
-                imageWidth="100%"
-                rotateAmplitude={8}
-                scaleOnHover={1.03}
-                showTooltip={false}
-                flipOnClick={false}
-                glare={0.35}
-                shadow={0.6}
-                radius={28}
-                gyroscope={false}
-                floating={false}
-              >
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-navy">
-                  <Image
-                    src={foto}
-                    alt="Letícia Modafari, psicóloga e neuropsicóloga"
-                    placeholder="blur"
-                    sizes="(max-width: 1024px) 80vw, 380px"
-                    className="h-full w-full object-cover object-top"
-                    priority={false}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(11,24,48,0.85))] p-5 pt-16 text-cream">
-                    <p className="font-display text-[1.35rem] leading-tight">Letícia Modafari</p>
-                    <p className="mt-1 text-[0.78rem] tracking-[0.16em] text-cream/70 uppercase">{site.crp}</p>
-                  </div>
+            <div className="group relative mx-auto w-full max-w-[380px]">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-x-3 -bottom-3 top-3 -z-10 rounded-[32px] border border-sage/50 bg-sage-pale transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1"
+              />
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-navy shadow-[0_30px_60px_-30px_rgba(11,24,48,0.45)]">
+                <Image
+                  src={foto}
+                  alt="Letícia Modafari, psicóloga e neuropsicóloga"
+                  placeholder="blur"
+                  sizes="(max-width: 1024px) 80vw, 380px"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  priority={false}
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(11,24,48,0.85))] p-5 pt-16 text-cream">
+                  <p className="font-display text-[1.35rem] leading-tight">Letícia Modafari</p>
+                  <p className="mt-1 text-[0.78rem] tracking-[0.16em] text-cream/70 uppercase">{site.crp}</p>
                 </div>
-              </TiltedCard>
+              </div>
             </div>
           </Reveal>
 

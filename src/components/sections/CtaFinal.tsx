@@ -2,7 +2,9 @@
 
 import { HeroAurora } from "./HeroBackground";
 import { Reveal } from "@/components/ui/Reveal";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { track } from "@vercel/analytics";
+import StarBorder from "@/components/reactbits/StarBorder/StarBorder";
+import { WhatsAppButton, WhatsAppIcon } from "@/components/ui/WhatsAppButton";
 import { schedule, site } from "@/lib/site";
 
 export function CtaFinal() {
@@ -23,9 +25,29 @@ export function CtaFinal() {
               {schedule.day.toLowerCase().replace("s-feiras", "-feira")} às {schedule.start}.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <WhatsAppButton place="cta-final" magnet>
-                Entrar no grupo do WhatsApp
-              </WhatsAppButton>
+              <StarBorder
+                as="a"
+                href={site.whatsappGroup}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("whatsapp_click", { target: "group", place: "cta-final" })}
+                color="#a8c5b8"
+                trailColor="#7fa88c"
+                backgroundColor="#7fa88c"
+                textColor="#0b1830"
+                borderColor="rgba(168,197,184,0.35)"
+                thickness={2}
+                radius={999}
+                duration={5}
+                glow={0.8}
+                sparkle
+                hover="brighten"
+                clickPulse
+                className="inline-flex h-14 items-center gap-2.5 px-8 text-base font-semibold"
+              >
+                <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                <span>Entrar no grupo de interessados</span>
+              </StarBorder>
               <WhatsAppButton place="cta-final-direto" target="direct" variant="ghost">
                 Falar direto com a Letícia
               </WhatsAppButton>

@@ -1,6 +1,7 @@
 "use client";
 
 import ScrollReveal from "@/components/reactbits/ScrollReveal/ScrollReveal";
+import TrueFocus from "@/components/reactbits/TrueFocus/TrueFocus";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Diferencial() {
@@ -12,7 +13,19 @@ export function Diferencial() {
       />
       <div className="container-page relative">
         <Reveal>
-          <p className="eyebrow mb-10 text-center text-sage-light">O diferencial</p>
+          <p className="eyebrow mb-8 text-center text-sage-light">O diferencial</p>
+          <div className="true-focus font-display mb-12 flex justify-center text-[clamp(1.6rem,4.2vw,3.2rem)] font-medium text-cream">
+            <TrueFocus
+              sentence="Compreender Construir Conduzir"
+              focusStyle="brackets"
+              borderColor="#7fa88c"
+              glowColor="rgba(127, 168, 140, 0.6)"
+              blurAmount={3}
+              animationDuration={0.6}
+              pauseBetweenAnimations={1.4}
+              unfocusedOpacity={0.35}
+            />
+          </div>
         </Reveal>
 
         <ScrollReveal

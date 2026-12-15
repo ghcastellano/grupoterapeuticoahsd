@@ -11,6 +11,7 @@ import { Faq } from "@/components/sections/Faq";
 import { CtaFinal } from "@/components/sections/CtaFinal";
 import { Footer } from "@/components/sections/Footer";
 import { MobileCta } from "@/components/sections/MobileCta";
+import { Effects } from "@/components/ui/Effects";
 import { site, schedule } from "@/lib/site";
 
 const jsonLd = {
@@ -45,7 +46,7 @@ const jsonLd = {
 
 export default function Page() {
   return (
-    <>
+    <Effects>
       <Nav />
       <main className="flex-1">
         <Hero />
@@ -62,6 +63,6 @@ export default function Page() {
       <Footer />
       <MobileCta />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    </>
+    </Effects>
   );
 }

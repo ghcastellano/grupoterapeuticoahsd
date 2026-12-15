@@ -4,7 +4,8 @@ import { ArrowDown, CalendarDays, Clock3, MonitorSmartphone, Sparkles } from "lu
 import SplitText from "@/components/reactbits/SplitText/SplitText";
 import ShinyText from "@/components/reactbits/ShinyText/ShinyText";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { HeroAurora, HeroOrb } from "./HeroBackground";
+import { HeroAurora } from "./HeroBackground";
+import { NeuralBrain } from "@/components/ui/NeuralBrain";
 import { schedule } from "@/lib/site";
 
 const facts = [
@@ -81,8 +82,12 @@ export function Hero() {
           </div>
 
           <div className="order-1 lg:order-2">
-            <div className="float-desktop mx-auto -my-6 w-[min(50vw,200px)] sm:my-0 sm:w-[min(44vw,300px)] lg:w-full lg:max-w-[540px]">
-              <HeroOrb />
+            <div className="relative mx-auto -my-4 aspect-square w-[min(64vw,250px)] sm:my-0 sm:w-[min(50vw,340px)] lg:w-full lg:max-w-[560px]">
+              <div
+                aria-hidden="true"
+                className="absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,rgba(127,168,140,0.28),rgba(127,168,140,0.09)_50%,rgba(11,24,48,0)_100%)]"
+              />
+              <NeuralBrain className="relative" />
             </div>
           </div>
         </div>
