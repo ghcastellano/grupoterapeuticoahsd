@@ -31,16 +31,17 @@ type LockupProps = {
 export function BrandLockup({ tone = "light", size = 40, showText = "sm" }: LockupProps) {
   const dark = tone === "dark";
   return (
-    <span className="flex items-center gap-3">
+    <span className="flex min-w-0 items-center gap-2.5 sm:gap-3">
       <Logo size={size} />
-      <span className={`${showText === "sm" ? "hidden sm:flex" : "flex"} flex-col gap-1`}>
+      <span className={`${showText === "sm" ? "hidden sm:flex" : "flex"} min-w-0 flex-col gap-[0.3rem] sm:gap-1`}>
         <span
-          className={`font-display text-[1.125rem] leading-none font-semibold ${dark ? "text-cream" : "text-navy"}`}
+          className={`font-display text-[0.95rem] leading-none font-semibold whitespace-nowrap sm:text-[1.125rem] ${dark ? "text-cream" : "text-navy"}`}
         >
           Letícia Modafari
         </span>
-        <span className={`text-[0.75rem] leading-none font-medium tracking-[0.04em] uppercase ${dark ? "text-sage-light" : "text-sage"}`}>
-          Psicóloga e Neuropsicóloga
+        <span className={`text-[0.6rem] leading-none font-medium tracking-[0.06em] whitespace-nowrap uppercase sm:text-[0.75rem] sm:tracking-[0.04em] ${dark ? "text-sage-light" : "text-sage"}`}>
+          <span className="sm:hidden">Neuropsicóloga</span>
+          <span className="hidden sm:inline">Psicóloga e Neuropsicóloga</span>
         </span>
       </span>
     </span>

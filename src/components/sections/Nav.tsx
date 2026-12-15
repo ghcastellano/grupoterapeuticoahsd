@@ -33,10 +33,9 @@ export function Nav() {
         >
           <a
             href="#inicio"
-            className="flex items-center transition-opacity duration-300 hover:opacity-80"
+            className="flex min-w-0 items-center transition-opacity duration-300 hover:opacity-80"
           >
-            <BrandLockup />
-            <span className="sr-only sm:hidden">Letícia Modafari</span>
+            <BrandLockup showText="always" />
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -52,8 +51,8 @@ export function Nav() {
             ))}
           </ul>
 
-          <WhatsAppButton place="nav" size="md" variant="light" className="h-10 px-4 text-[0.875rem] sm:h-11 sm:px-5">
-            <span className="sm:hidden">Participar</span>
+          <WhatsAppButton place="nav" size="md" variant="light" className="h-10 shrink-0 px-4 text-[0.875rem] max-[379px]:w-10 max-[379px]:px-0 sm:h-11 sm:px-5">
+            <span className="max-[379px]:sr-only sm:hidden">Participar</span>
             <span className="hidden sm:inline">Quero participar</span>
           </WhatsAppButton>
         </nav>
