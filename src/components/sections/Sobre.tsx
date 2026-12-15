@@ -36,7 +36,7 @@ export function Sobre() {
                 aria-hidden="true"
                 className="absolute -inset-x-3 -bottom-3 top-3 -z-10 rounded-[32px] border border-sage/50 bg-sage-pale transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1"
               />
-              <div className="relative aspect-[5/6] w-full overflow-hidden rounded-[28px] bg-navy shadow-[0_30px_60px_-30px_rgba(11,24,48,0.45)]">
+              <div className="relative aspect-[828/953] w-full overflow-hidden rounded-[28px] bg-navy shadow-[0_30px_60px_-30px_rgba(11,24,48,0.45)]">
                 <Image
                   src={foto}
                   alt="Letícia Modafari, psicóloga e neuropsicóloga"
