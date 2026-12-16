@@ -26,6 +26,17 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // O endereço antigo da Vercel leva ao domínio oficial, para nenhum link já compartilhado se perder.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "grupoterapeuticoahsd.vercel.app" }],
+        destination: "https://grupo.leticianeuropsi.com.br/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

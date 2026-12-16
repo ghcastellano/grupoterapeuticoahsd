@@ -3,7 +3,7 @@ export const site = {
   title: "Grupo Terapêutico para Adultos com Altas Habilidades/Superdotação",
   description:
     "Grupo terapêutico on-line de fortalecimento emocional para adultos superdotados, conduzido pela neuropsicóloga Letícia Modafari. Segundas, das 19h20 às 20h40. Vagas abertas.",
-  url: "https://grupoterapeuticoahsd.vercel.app",
+  url: "https://grupo.leticianeuropsi.com.br",
   whatsappGroup: "https://chat.whatsapp.com/CKtbebzMOss8TiWrfPxgRH?mode=ac_t",
   whatsappNumber: "5518936289248",
   whatsappDisplay: "(18) 93628-9248",
