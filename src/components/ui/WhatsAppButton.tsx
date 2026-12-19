@@ -3,12 +3,13 @@
 import { track } from "@vercel/analytics";
 import type { ReactNode } from "react";
 import Magnet from "@/components/reactbits/Magnet/Magnet";
-import { site, whatsappDirect } from "@/lib/site";
+import { whatsappLink, type Assunto } from "@/lib/site";
 
 type Variant = "primary" | "ghost" | "light";
 
 type Props = {
-  target?: "group" | "direct";
+  /** Define a mensagem que já vai escrita na conversa. */
+  assunto?: Assunto;
   variant?: Variant;
   children: ReactNode;
   className?: string;
@@ -43,7 +44,7 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
 }
 
 export function WhatsAppButton({
-  target = "group",
+  assunto = "participar",
   variant = "primary",
   children,
   className = "",
@@ -51,14 +52,14 @@ export function WhatsAppButton({
   magnet = false,
   size = "lg",
 }: Props) {
-  const href = target === "group" ? site.whatsappGroup : whatsappDirect;
+  const href = whatsappLink(assunto);
 
   const link = (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => track("whatsapp_click", { target, place })}
+      onClick={() => track("whatsapp_click", { assunto, place })}
       className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
     >
       <WhatsAppIcon className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:-rotate-12" />

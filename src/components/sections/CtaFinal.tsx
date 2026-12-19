@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { track } from "@vercel/analytics";
 import StarBorder from "@/components/reactbits/StarBorder/StarBorder";
 import { WhatsAppButton, WhatsAppIcon } from "@/components/ui/WhatsAppButton";
-import { schedule, site } from "@/lib/site";
+import { schedule, site, whatsappLink } from "@/lib/site";
 
 export function CtaFinal() {
   return (
@@ -21,16 +21,16 @@ export function CtaFinal() {
               Você não precisa continuar entendendo tudo sozinho.
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-cream/75 sm:text-lg">
-              Entre no grupo de interessados no WhatsApp, tire suas dúvidas com a Letícia e participe do próximo encontro, na{" "}
+              Chame a Letícia no WhatsApp, tire suas dúvidas e participe do próximo encontro, na{" "}
               {schedule.day.toLowerCase().replace("s-feiras", "-feira")} às {schedule.start}.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <StarBorder
                 as="a"
-                href={site.whatsappGroup}
+                href={whatsappLink("participar")}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => track("whatsapp_click", { target: "group", place: "cta-final" })}
+                onClick={() => track("whatsapp_click", { assunto: "participar", place: "cta-final" })}
                 color="#a8c5b8"
                 trailColor="#7fa88c"
                 backgroundColor="#7fa88c"
@@ -46,10 +46,10 @@ export function CtaFinal() {
                 className="inline-flex h-14 items-center gap-2.5 px-8 text-base font-semibold"
               >
                 <WhatsAppIcon className="h-5 w-5 shrink-0" />
-                <span>Entrar no grupo de interessados</span>
+                <span>Quero participar do grupo</span>
               </StarBorder>
-              <WhatsAppButton place="cta-final-direto" target="direct" variant="ghost">
-                Falar direto com a Letícia
+              <WhatsAppButton place="cta-final-duvida" assunto="duvida" variant="ghost">
+                Tirar uma dúvida antes
               </WhatsAppButton>
             </div>
             <p className="mt-6 text-[0.85rem] text-cream/50">WhatsApp {site.whatsappDisplay}</p>

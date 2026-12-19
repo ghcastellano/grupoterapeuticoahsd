@@ -6,12 +6,12 @@ import Stepper, { Step } from "@/components/reactbits/Stepper/Stepper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton, WhatsAppIcon } from "@/components/ui/WhatsAppButton";
-import { foundations, schedule, site, steps } from "@/lib/site";
+import { foundations, schedule, steps, whatsappLink } from "@/lib/site";
 
 export function ComoFunciona() {
-  const openGroup = () => {
-    track("whatsapp_click", { target: "group", place: "stepper" });
-    window.open(site.whatsappGroup, "_blank", "noopener,noreferrer");
+  const abrirConversa = () => {
+    track("whatsapp_click", { assunto: "participar", place: "stepper" });
+    window.open(whatsappLink("participar"), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -68,20 +68,20 @@ export function ComoFunciona() {
                   transition="slide"
                   backButtonText="Voltar"
                   nextButtonText="Próximo"
-                  completeButtonText="Entrar no grupo de interessados"
-                  onFinalStepCompleted={openGroup}
+                  completeButtonText="Chamar a Letícia"
+                  onFinalStepCompleted={abrirConversa}
                   completedContent={
                     <div className="py-2">
-                      <p className="font-semibold">O link abriu em outra aba.</p>
+                      <p className="font-semibold">A conversa abriu em outra aba.</p>
                       <p className="mt-1 text-[0.93rem] leading-relaxed text-cream/70">
-                        Se não abriu, toque no botão abaixo ou fale direto com a Letícia.
+                        Se não abriu, toque no botão abaixo. A mensagem já vai escrita.
                       </p>
                       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                         <WhatsAppButton place="stepper-fim" size="md">
-                          Abrir o grupo de interessados
+                          Quero participar do grupo
                         </WhatsAppButton>
-                        <WhatsAppButton place="stepper-fim-direto" target="direct" variant="ghost" size="md">
-                          Falar com a Letícia
+                        <WhatsAppButton place="stepper-fim-duvida" assunto="duvida" variant="ghost" size="md">
+                          Tirar uma dúvida antes
                         </WhatsAppButton>
                       </div>
                     </div>
@@ -95,7 +95,7 @@ export function ComoFunciona() {
                         <p className="mt-3 text-pretty text-[0.95rem] leading-relaxed text-cream/70">{s.text}</p>
                         {i === steps.length - 1 ? (
                           <p className="mt-4 inline-flex items-center gap-2 text-[0.85rem] text-sage-light">
-                            <WhatsAppIcon className="h-4 w-4" /> O último botão abre o grupo no WhatsApp.
+                            <WhatsAppIcon className="h-4 w-4" /> O último botão abre a conversa com a Letícia.
                           </p>
                         ) : null}
                       </div>

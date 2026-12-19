@@ -1,5 +1,5 @@
 import { Logo } from "@/components/ui/Logo";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -24,8 +24,8 @@ export function Footer() {
             </a>
           </li>
           <li>
-            <a href={site.whatsappGroup} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-cream">
-              Grupo de interessados no WhatsApp
+            <a href={whatsappLink("duvida")} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-cream">
+              WhatsApp {site.whatsappDisplay}
             </a>
           </li>
         </ul>

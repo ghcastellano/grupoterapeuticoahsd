@@ -24,7 +24,7 @@ export function Investimento() {
                 </p>
               </div>
               <div className="flex flex-col items-start gap-3 lg:items-end">
-                <WhatsAppButton place="investimento" variant="light">
+                <WhatsAppButton place="investimento" assunto="valor" variant="light">
                   Quero saber o valor
                 </WhatsAppButton>
                 <p className="text-[0.82rem] text-ink-soft lg:text-right">Sem compromisso. Você pergunta, ela responde.</p>

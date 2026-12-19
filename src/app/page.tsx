@@ -38,7 +38,7 @@ const jsonLd = {
   },
   offers: {
     "@type": "Offer",
-    url: site.whatsappGroup,
+    url: site.url,
     availability: "https://schema.org/InStock",
     description: `Valor simbólico. ${schedule.perMonth} encontros por mês.`,
   },

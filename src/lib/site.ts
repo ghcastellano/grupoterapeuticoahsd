@@ -4,20 +4,28 @@ export const site = {
   description:
     "Grupo terapêutico on-line de fortalecimento emocional para adultos superdotados, conduzido pela neuropsicóloga Letícia Modafari. Segundas, das 19h20 às 20h40. Vagas abertas.",
   url: "https://grupo.leticianeuropsi.com.br",
-  whatsappGroup: "https://chat.whatsapp.com/CKtbebzMOss8TiWrfPxgRH?mode=ac_t",
-  whatsappNumber: "5518936289248",
-  whatsappDisplay: "(18) 93628-9248",
+  whatsappNumber: "5518988264576",
+  whatsappDisplay: "(18) 98826-4576",
   instagram: "https://www.instagram.com/leticianeuropsicologasd",
   instagramHandle: "@leticianeuropsicologasd",
   website: "https://leticianeuropsi.com.br/",
   crp: "CRP 06/221638",
 };
 
-const message = encodeURIComponent(
-  "Olá, Letícia! Vi a página do grupo terapêutico para adultos com altas habilidades e quero saber mais sobre as vagas."
-);
+/** Cada botão abre a conversa com a Letícia já com a mensagem do que a pessoa quer. */
+const inicio = "Olá, Letícia! Vi a página do grupo terapêutico para adultos com altas habilidades/superdotação";
 
-export const whatsappDirect = `https://wa.me/${site.whatsappNumber}?text=${message}`;
+export const mensagens = {
+  participar: `${inicio} e quero fazer parte do grupo.`,
+  valor: `${inicio} e quero saber o valor atual e como participar.`,
+  duvida: `${inicio} e tenho uma dúvida antes de participar.`,
+} as const;
+
+export type Assunto = keyof typeof mensagens;
+
+export function whatsappLink(assunto: Assunto = "participar") {
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(mensagens[assunto])}`;
+}
 
 export const schedule = {
   day: "Segundas-feiras",
@@ -112,8 +120,8 @@ export const foundations = [
 
 export const steps = [
   {
-    title: "Entre no grupo de interessados no WhatsApp",
-    text: "É um grupo aberto sobre superdotação. Por lá a Letícia apresenta o grupo terapêutico e responde quem quer participar.",
+    title: "Chame a Letícia no WhatsApp",
+    text: "O botão abre uma conversa direta com ela, com a mensagem pronta de que você quer fazer parte do grupo terapêutico.",
   },
   {
     title: "Converse com a Letícia",
@@ -127,8 +135,8 @@ export const steps = [
 
 export const faq = [
   {
-    q: "O link do WhatsApp já é o grupo terapêutico?",
-    a: "Não. O link leva a um grupo aberto de interessados em superdotação, onde a Letícia conversa com quem chega e explica como entrar. O grupo terapêutico é fechado e reservado aos participantes, para preservar o sigilo.",
+    q: "O botão do WhatsApp já me coloca no grupo terapêutico?",
+    a: "Não. O botão abre uma conversa direta com a Letícia, com a mensagem de que você quer participar. Ela responde, tira suas dúvidas e explica como entrar. O grupo terapêutico é fechado e reservado aos participantes, para preservar o sigilo.",
   },
   {
     q: "O grupo é só para quem já tem laudo de superdotação?",
